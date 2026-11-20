@@ -1,0 +1,38 @@
+[
+  {
+    "weight": 400,
+    "before": 84072,
+    "after": 14712,
+    "glyphs_verified": 197
+  },
+  {
+    "weight": 500,
+    "before": 84100,
+    "after": 14788,
+    "glyphs_verified": 197
+  },
+  {
+    "weight": 600,
+    "before": 84976,
+    "after": 14680,
+    "glyphs_verified": 197
+  },
+  {
+    "weight": 700,
+    "before": 85620,
+    "after": 14812,
+    "glyphs_verified": 197
+  },
+  {
+    "weight": 800,
+    "before": 86676,
+    "after": 14912,
+    "glyphs_verified": 197
+  },
+  {
+    "weight": 900,
+    "before": 82864,
+    "after": 14064,
+    "glyphs_verified": 197
+  }
+]
