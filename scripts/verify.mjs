@@ -18,7 +18,7 @@ for(const m of html.matchAll(/url\(([^)]+)\)/g)){const ref=m[1].replace(/["']/g,
 assert(!/<link[^>]+rel="stylesheet"/.test(html),'Render-blocking stylesheet remains');
 assert(!/<script[^>]+src=[^>]+(?<!defer)>/.test(html),'Parser-blocking external script remains');
 assert(html.includes('https://pay.wiapy.com/6b006e8e1d7e7de75cf781b1'));
-assert(html.includes('30 mapas mentais de raciocínio lógico'));
+assert(html.includes('100 mapas mentais de raciocínio lógico'));
 assert.equal((html.match(/id="meta-pageview"/g)||[]).length,1);
 const pixel=html.match(/<script id="meta-pageview">([\s\S]*?)<\/script>/)[1];
 const window={};let loaders=0;
