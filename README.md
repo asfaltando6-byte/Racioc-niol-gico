@@ -48,7 +48,10 @@ Os geradores Python são opcionais e não participam da hospedagem. Para usá-lo
 ## Integrações
 
 - Checkout: `https://pay.wiapy.com/6b006e8e1d7e7de75cf781b1`.
-- Meta Pixel: `1460916306180181`, somente **PageView**.
+- Deu ROI assíncrono no head: `https://deuroi.com.br/utm/pxkh9yq5skh2j75hr386awxv.js`.
+- Meta Pixel: `1460916306180181`, somente **PageView** no código próprio do site.
+- Apenas o botão da oferta abre o checkout; os CTAs da hero e da garantia rolam para `#sec-16`.
+- Não há outros rastreadores de terceiros no HTML, além de Deu ROI e Meta.
 - O pixel é iniciado uma vez por carregamento, com configuração automática e eventos de histórico desativados. Não há eventos de clique, Lead, InitiateCheckout ou Purchase implementados.
 - Preço anunciado: R$ 27,00, pagamento único.
 - Oito imagens aprovadas aparecem em um carrossel horizontal automático, sem texto descritivo, setas, indicadores, botões ou CTA ao redor. A troca acontece a cada 11 segundos, com movimento de 2,4 segundos. As dez imagens originais e o PDF de dez páginas permanecem nos assets.

@@ -16,8 +16,23 @@ const refs=[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1]);
 for(const ref of refs){if(/^(https?:|#|data:)/.test(ref))continue;await stat(path.join('dist',ref.split('?')[0]));}
 for(const m of html.matchAll(/url\(([^)]+)\)/g)){const ref=m[1].replace(/["']/g,'');if(!ref.startsWith('data:'))await stat(path.join('dist',ref));}
 assert(!/<link[^>]+rel="stylesheet"/.test(html),'Render-blocking stylesheet remains');
-assert(!/<script[^>]+src=[^>]+(?<!defer)>/.test(html),'Parser-blocking external script remains');
-assert(html.includes('https://pay.wiapy.com/6b006e8e1d7e7de75cf781b1'));
+for(const tag of html.match(/<script\b[^>]*\bsrc="[^"]+"[^>]*>/g)||[])assert(/\b(?:async|defer)(?:[\s=>])/.test(tag),'Parser-blocking external script remains');
+const checkout='https://pay.wiapy.com/6b006e8e1d7e7de75cf781b1';
+assert(html.includes(checkout));
+const offer=html.match(/<section id="sec-16">([\s\S]*?)<\/section>/)[1];
+const ctaTags=scope=>(scope.match(/<a\b[^>]*class="cta-button"[^>]*>/g)||[]);
+assert.equal(ctaTags(offer).length,2);
+for(const tag of ctaTags(offer))assert(tag.includes(`href="${checkout}"`));
+const otherHtml=html.replace(offer,'');
+assert.equal(ctaTags(otherHtml).length,3);
+for(const tag of ctaTags(otherHtml))assert(tag.includes('href="#sec-16"'));
+const deuroi='https://deuroi.com.br/utm/pxkh9yq5skh2j75hr386awxv.js';
+assert.equal(html.split(deuroi).length-1,1);
+assert(html.indexOf(deuroi)<html.indexOf('</head>'));
+const remoteScripts=[...html.matchAll(/<script\b[^>]*\bsrc="(https?:[^"]+)"[^>]*>/g)];
+assert.deepEqual(remoteScripts.map(m=>m[1]),[deuroi]);
+assert(remoteScripts[0][0].includes('async'));
+assert(!/utmify|klyvo|googletagmanager|clarity\.ms|hotjar/i.test(html));
 assert(html.includes('100 questões guiadas'));
 assert(html.includes('R$ 27,00'));
 assert(!html.includes('27,90'));
