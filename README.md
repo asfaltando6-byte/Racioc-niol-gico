@@ -1,6 +1,6 @@
 # Raciocínio Lógico Visual
 
-Landing page do Kit RLM Prático, adaptada à estrutura do index fornecido: hero, carrossel com dez amostras, demonstração de páginas, método de estudo, lista da oferta e garantia. As seis seções foram reordenadas conforme solicitado: prévia após a hero e método imediatamente antes da oferta. Layout responsivo em Montserrat, sem dependências de servidor.
+Landing page do Kit RLM Prático, adaptada à estrutura do index fornecido: hero, carrossel com oito amostras, demonstração de páginas, método de estudo, lista da oferta e garantia. As seis seções foram reordenadas conforme solicitado: prévia após a hero e método imediatamente antes da oferta. Layout responsivo em Montserrat, sem dependências de servidor.
 
 ## Executar e gerar
 
@@ -31,7 +31,7 @@ Não são necessárias variáveis de ambiente para a página. A Vercel publica a
 | --- | --- |
 | `src/index.html` | Conteúdo e estrutura da página |
 | `src/styles.css` | Estilos do template fornecido e responsividade |
-| `src/app.js` | Carrossel, gestos, teclado e ampliação |
+| `src/app.js` | Carrossel horizontal automático e ampliação das miniaturas |
 | `src/pageview.js` | Inicialização do Meta Pixel e PageView |
 | `public/assets/` | Imagens originais, amostra PDF, fontes e licença |
 | `source-fonts/` | Fontes TTF completas usadas pelos geradores |
@@ -51,7 +51,7 @@ Os geradores Python são opcionais e não participam da hospedagem. Para usá-lo
 - Meta Pixel: `1460916306180181`, somente **PageView**.
 - O pixel é iniciado uma vez por carregamento, com configuração automática e eventos de histórico desativados. Não há eventos de clique, Lead, InitiateCheckout ou Purchase implementados.
 - Preço anunciado: R$ 27,00, pagamento único.
-- As dez novas amostras são imagens WebP sem perdas, com pixels idênticos aos PNG aprovados. O PDF de amostras também reúne essas dez páginas.
+- Oito imagens aprovadas aparecem em um carrossel horizontal automático, sem texto descritivo, setas, indicadores, botões ou CTA ao redor. A troca acontece a cada 11 segundos, com movimento de 2,4 segundos. As dez imagens originais e o PDF de dez páginas permanecem nos assets.
 - Entrega informada: e-mail após confirmação do pagamento, com garantia de sete dias.
 - Não há notificações simuladas de compradores, contagem regressiva ou desconto de referência fictício.
 

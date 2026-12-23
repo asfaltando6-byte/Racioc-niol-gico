@@ -1564,3 +1564,11 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:3px sol
 
 /* Ten samples fit narrow screens without horizontal overflow. */
 .map-dots{flex-wrap:wrap;max-width:440px;margin-inline:auto}
+
+/* Slow horizontal preview: eight pages, no visible controls or purchase CTA. */
+.sample-carousel{width:min(100%,660px);margin:0 auto;overflow:hidden;border:1px solid #dbe3ed;border-radius:12px;background:#f3f6fb;box-shadow:0 12px 32px #14284d12}
+.sample-carousel-track{display:flex;align-items:stretch;transition:transform 2.4s cubic-bezier(.45,0,.55,1);will-change:transform}
+.sample-carousel-slide{flex:0 0 100%;min-width:0;padding:10px}
+.sample-carousel-slide img{display:block;width:100%;height:auto;border-radius:5px;box-shadow:0 4px 12px #14284d17}
+#sec-02 .headline-divider{margin-bottom:28px}
+@media(max-width:600px){.sample-carousel{border-radius:9px}.sample-carousel-slide{padding:5px}.sample-carousel-slide img{border-radius:3px}}

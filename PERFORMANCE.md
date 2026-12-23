@@ -18,9 +18,9 @@ As 24 imagens originais foram preservadas byte a byte. Os hashes estão em `imag
 - PageView único, mesmo se o bootstrap executar duas vezes; mesmo ID de pixel e configuração manual.
 - Checkout original da Wiapy preservado.
 - Estrutura conferida contra o index fornecido: sec-01 → sec-02 → sec-vsl → sec-14 → sec-16 → sec-15, mais rodapé sec-18.
-- Browser QA: desktop e telas de 320 e 375 pixels sem rolagem horizontal; visualização das amostras, seleção da décima página, pausa e ampliação verificadas.
+- Browser QA: desktop e telas de 320 e 375 pixels sem rolagem horizontal; visualização das amostras, carrossel automático horizontal com oito imagens, sem controles visuais.
 - Conteúdo e layout foram atualizados para o Kit RLM Prático. As 24 imagens originais permanecem inalteradas.
-- Carrossel automático com pausa ao sair da tela, ocultar a aba, abrir ampliação ou preferir movimento reduzido. Ampliação com modos de ajuste à tela e detalhes, sem carregamento antecipado da imagem oculta.
+- Carrossel de oito páginas com movimento horizontal de 2,4 segundos a cada 11 segundos; pausa fora da tela, com aba oculta, durante a ampliação das miniaturas ou conforme preferência de movimento reduzido. Os controles visuais ao redor do carrossel foram removidos.
 
 ## Limites
 
