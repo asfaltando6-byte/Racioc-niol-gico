@@ -1,60 +1,70 @@
-const pageSources=['assets/pagina-mapa-1.webp', 'assets/pagina-mapa-2.webp', 'assets/pagina-mapa-3.webp', 'assets/pagina-mapa-4.webp', 'assets/pagina-mapa-5.webp', 'assets/pagina-mapa-6.webp'];
-const names=['Negação de proposições','Tabela-verdade da condicional','Conectivos lógicos','Conjuntos e diagramas','Equivalências da condicional','Leis de De Morgan'];
-const tabs=[...document.querySelectorAll('.map-tab')];
-const viewer=document.querySelector('.viewer');
-const track=document.querySelector('.map-track');
-const zoom=document.querySelector('#map-dialog');
+const slides=[
+ {title:'Negação de proposições',src:'assets/pagina-mapa-1.webp'},
+ {title:'Tabela-verdade da condicional',src:'assets/pagina-mapa-2.webp'},
+ {title:'Conectivos lógicos',src:'assets/pagina-mapa-3.webp'},
+ {title:'Conjuntos e diagramas',src:'assets/pagina-mapa-4.webp'},
+ {title:'Equivalências da condicional',src:'assets/pagina-mapa-5.webp'},
+ {title:'Leis de De Morgan',src:'assets/pagina-mapa-6.webp'}
+];
+const image=document.querySelector('#mapActiveImage');
+const frame=document.querySelector('#mapViewportFrame');
+const title=document.querySelector('#map-slider-topic');
+const dots=[...document.querySelectorAll('.map-dot')];
 const toggle=document.querySelector('#toggle-autoplay');
-const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-const mobile=matchMedia('(max-width: 700px)');
-let active=0,position=0,playing=true,visible=false,timer=null;
-// Extra pages make the last-to-first automatic transition continuous.
-[...track.children].slice(0,2).forEach(slide=>{const clone=slide.cloneNode(true);clone.setAttribute('aria-hidden','true');track.append(clone)});
-function applyPosition(animate=true){
- track.style.transition=animate?'':'none';
- track.style.transform=`translateX(-${position*(mobile.matches?100:50)}%)`;
-}
-function setMap(index,focus=false){
- active=(index+names.length)%names.length;
- position=index===names.length?names.length:active;
- applyPosition();
- document.querySelector('#map-count').textContent=`${String(active+1).padStart(2,'0')} / 06`;
- tabs.forEach((tab,i)=>{tab.classList.toggle('active',i===active);tab.setAttribute('aria-selected',String(i===active));tab.tabIndex=i===active?0:-1});
- if(focus)tabs[active].focus();
-}
-track.addEventListener('transitionend',()=>{if(position===names.length){position=0;applyPosition(false)}});
-function syncPlayback(){
+const dialog=document.querySelector('#map-dialog');
+const zoomImage=document.querySelector('#zoom-image');
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let active=0,playing=!motion.matches,visible=false,timer=null,hovering=false,focused=false,returnFocus=null;
+function playback(){
  clearInterval(timer);timer=null;
- toggle.textContent=playing?'Pausar':'Reproduzir';
- toggle.setAttribute('aria-label',playing?'Pausar passagem automática':'Iniciar passagem automática');
- if(playing&&visible&&!document.hidden&&!zoom.open)timer=setInterval(()=>setMap(active+1),4500);
+ toggle.textContent=playing?'Pausar carrossel':'Reproduzir carrossel';
+ toggle.setAttribute('aria-pressed',String(!playing));
+ if(playing&&visible&&!document.hidden&&!dialog.open&&!hovering&&!focused)timer=setInterval(()=>show(active+1),5000);
 }
-function manualMap(index,focus=false){setMap(index,focus);syncPlayback()}
-tabs.forEach((tab,i)=>{
- tab.addEventListener('click',()=>manualMap(i));
- tab.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();manualMap(e.key==='Home'?0:e.key==='End'?names.length-1:active+(e.key==='ArrowRight'?1:-1),true)}});
-});
-document.querySelector('#prev-map').addEventListener('click',()=>manualMap(active-1));
-document.querySelector('#next-map').addEventListener('click',()=>manualMap(active+1));
-toggle.addEventListener('click',()=>{playing=!playing;syncPlayback()});
-document.addEventListener('visibilitychange',syncPlayback);
-new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncPlayback()},{threshold:.1}).observe(viewer);
-mobile.addEventListener('change',()=>{position=active;applyPosition(false)});
-let touchX=null;
-const canvas=document.querySelector('.map-canvas');
-canvas.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX},{passive:true});
-canvas.addEventListener('touchend',e=>{if(touchX===null)return;const delta=e.changedTouches[0].clientX-touchX;if(Math.abs(delta)>45)manualMap(active+(delta<0?1:-1));touchX=null},{passive:true});
+function show(index){
+ active=(index+slides.length)%slides.length;
+ image.src=slides[active].src;
+ image.alt=`Página de amostra: ${slides[active].title}, com questão e resolução visual`;
+ image.setAttribute('aria-label',`Ampliar página: ${slides[active].title}`);
+ title.textContent=`${String(active+1).padStart(2,'0')} · ${slides[active].title}`;
+ dots.forEach((d,i)=>{d.classList.toggle('active',i===active);d.setAttribute('aria-pressed',String(i===active))});
+ if(!motion.matches)image.animate([{opacity:.5},{opacity:1}],{duration:220});
+}
+function manual(index){show(index);playback()}
+document.querySelector('#mapPrevBtn').addEventListener('click',()=>manual(active-1));
+document.querySelector('#mapNextBtn').addEventListener('click',()=>manual(active+1));
+dots.forEach((d,i)=>d.addEventListener('click',()=>manual(i)));
+toggle.addEventListener('click',()=>{playing=!playing;playback()});
+frame.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();manual(active+(e.key==='ArrowRight'?1:-1))}});
+let start=null;
+frame.addEventListener('touchstart',e=>{start={x:e.changedTouches[0].clientX,y:e.changedTouches[0].clientY}},{passive:true});
+frame.addEventListener('touchend',e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;start=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))manual(active+(dx<0?1:-1))},{passive:true});
+frame.addEventListener('mouseenter',()=>{hovering=true;playback()});
+frame.addEventListener('mouseleave',()=>{hovering=false;playback()});
+frame.addEventListener('focusin',()=>{focused=true;playback()});
+frame.addEventListener('focusout',()=>{focused=false;playback()});
+document.addEventListener('visibilitychange',playback);
+motion.addEventListener('change',()=>{if(motion.matches)playing=false;playback()});
+new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;playback()},{threshold:.15}).observe(frame);
 function openPage(index){
- active=index;
- const img=document.querySelector('#zoom-image');img.src=pageSources[active];img.alt=`${names[active]}, página ampliada do ebook`;zoom.showModal();syncPlayback();
+ returnFocus=document.activeElement;
+ const page=slides[index];
+ zoomImage.src=page.src;zoomImage.alt=`${page.title} — página ampliada do PDF`;
+ document.querySelector('#zoom-title').textContent=page.title;
+ dialog.classList.remove('detail');dialog.showModal();
+ document.documentElement.style.overflow='hidden';playback();
 }
+document.querySelectorAll('[data-page]').forEach(button=>button.addEventListener('click',()=>openPage(Number(button.dataset.page))));
 document.querySelector('#zoom-map').addEventListener('click',()=>openPage(active));
-[...track.children].forEach((slide,i)=>{
- const image=slide.querySelector('img');
- image.addEventListener('click',()=>openPage(i%names.length));
- if(i<names.length){image.tabIndex=0;image.setAttribute('role','button');image.setAttribute('aria-label',`Ampliar página: ${names[i]}`);image.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPage(i)}})}
-});
-document.querySelector('.close-map').addEventListener('click',()=>zoom.close());
-zoom.addEventListener('close',()=>{setMap(active);syncPlayback()});
-zoom.addEventListener('click',e=>{const r=zoom.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)zoom.close()});
-setMap(0);syncPlayback();
+image.addEventListener('click',()=>openPage(active));
+image.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPage(active)}});
+document.querySelector('.close-map').addEventListener('click',()=>dialog.close());
+document.querySelector('#zoom-fit').addEventListener('click',()=>dialog.classList.remove('detail'));
+document.querySelector('#zoom-detail').addEventListener('click',()=>dialog.classList.add('detail'));
+dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()});
+dialog.addEventListener('close',()=>{document.documentElement.style.overflow='';returnFocus?.focus({preventScroll:true});playback()});
+const animated=document.querySelectorAll('.ticker-container');
+const animationObserver=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('anim-paused',!e.isIntersecting)),{rootMargin:'80px'});
+animated.forEach(el=>animationObserver.observe(el));
+document.addEventListener('visibilitychange',()=>document.body.classList.toggle('tab-hidden',document.hidden));
+show(0);playback();

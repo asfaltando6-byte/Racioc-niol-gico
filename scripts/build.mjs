@@ -48,12 +48,11 @@ const hints=[
 html=html.replace('<link rel="icon"',hints+'\n<link rel="icon"');
 html=replaceAssets(html);
 html=html.replace(/<img\b([^>]*?)>/g,(whole,attrs)=>{
- if(!attrs.includes('src="assets/'))return whole;
  if(attrs.includes('id="zoom-image"'))return '<img'+attrs.replace(/\s+src="[^"]*"/,'')+'>';
- attrs+=' decoding="async"';
- if(attrs.includes('class="mockup"'))attrs+=' loading="eager"';
- else{if(!attrs.includes('loading='))attrs+=' loading="lazy"';attrs+=' fetchpriority="low"';}
- return '<img'+attrs+'>';
+ if(!attrs.includes('src="assets/'))return whole;
+ attrs=attrs.replace(/\s+(decoding|fetchpriority|loading)="[^"]*"/g,'');
+ const hero=/id="hero-mockup(?:-desktop)?"/.test(attrs);
+ return '<img'+attrs+' decoding="async" loading="'+(hero?'eager':'lazy')+'" fetchpriority="'+(hero?'high':'low')+'">';
 });
 await writeFile(path.join(out,'index.html'),html);
 await writeFile(path.join(out,'asset-manifest.json'),JSON.stringify(manifest,null,2)+'\n');

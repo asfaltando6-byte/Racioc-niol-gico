@@ -1,6 +1,6 @@
 # Raciocínio Lógico Visual
 
-Projeto completo da landing page em português: apresentação do kit, amostras em carrossel automático com ampliação, entrega digital, três bônus, oferta e perguntas frequentes. Layout responsivo em Montserrat. Página estática, sem dependências de servidor.
+Landing page do Kit RLM Prático, adaptada à estrutura do index fornecido: hero, demonstração de páginas, lista da oferta, carrossel de amostras, método de estudo e garantia. As seis seções mantêm a ordem e a alternância de fundos do modelo. Layout responsivo em Montserrat, sem dependências de servidor.
 
 ## Executar e gerar
 
@@ -30,7 +30,7 @@ Não são necessárias variáveis de ambiente para a página. A Vercel publica a
 | Pasta ou arquivo | Finalidade |
 | --- | --- |
 | `src/index.html` | Conteúdo e estrutura da página |
-| `src/styles.css` | Estilos originais e responsividade |
+| `src/styles.css` | Estilos do template fornecido e responsividade |
 | `src/app.js` | Carrossel, gestos, teclado e ampliação |
 | `src/pageview.js` | Inicialização do Meta Pixel e PageView |
 | `public/assets/` | Imagens originais, amostra PDF, fontes e licença |
@@ -43,14 +43,15 @@ Não são necessárias variáveis de ambiente para a página. A Vercel publica a
 
 Edite `src/` ou `public/` e execute o build novamente. Os nomes dos arquivos publicados recebem um hash de conteúdo para permitir cache longo sem manter versões antigas após uma alteração.
 
-Os geradores Python são opcionais e não participam da hospedagem. Para usá-los, instale `requirements.txt`. O PDF incluído é uma amostra de seis páginas; não é o entregável comercial completo de 30 mapas. A entrega ao comprador deve ser configurada na plataforma de vendas.
+Os geradores Python são opcionais e não participam da hospedagem. Para usá-los, instale `requirements.txt`. O PDF incluído é uma amostra de seis páginas; não é o entregável comercial completo de 100 mapas e questões guiadas. A oferta reúne fichas de consulta, método Identificado → Aplicado, treino, gabarito e tracker; os arquivos finais desses blocos não são gerados pela landing page. A entrega ao comprador deve ser configurada na plataforma de vendas.
 
 ## Integrações
 
 - Checkout: `https://pay.wiapy.com/6b006e8e1d7e7de75cf781b1`.
 - Meta Pixel: `1460916306180181`, somente **PageView**.
 - O pixel é iniciado uma vez por carregamento, com configuração automática e eventos de histórico desativados. Não há eventos de clique, Lead, InitiateCheckout ou Purchase implementados.
-- Não há notificações simuladas de compradores.
+- Entrega informada: e-mail após confirmação do pagamento, com garantia de sete dias.
+- Não há notificações simuladas de compradores, contagem regressiva ou desconto de referência fictício.
 
 ## Desempenho e preservação visual
 

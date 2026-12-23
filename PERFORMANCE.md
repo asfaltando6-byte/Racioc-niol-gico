@@ -17,8 +17,10 @@ As 24 imagens originais foram preservadas byte a byte. Os hashes estão em `imag
 - Build estático e verificação de todos os arquivos referenciados.
 - PageView único, mesmo se o bootstrap executar duas vezes; mesmo ID de pixel e configuração manual.
 - Checkout original da Wiapy preservado.
-- Comparação no navegador: textos, altura da primeira seção, altura da headline, largura do mockup e alturas de todas as seções idênticas antes e depois.
-- O carrossel e a ampliação são mantidos, com imagem ampliada carregada sob demanda.
+- Estrutura conferida contra o index fornecido: sec-01 → sec-vsl → sec-16 → sec-02 → sec-14 → sec-15, mais rodapé sec-18.
+- Browser QA: desktop e telas de 320 e 375 pixels sem rolagem horizontal; visualização das amostras, seleção da sexta página, pausa e ampliação verificadas.
+- Conteúdo e layout foram atualizados para o Kit RLM Prático. As 24 imagens originais permanecem inalteradas.
+- Carrossel automático com pausa ao sair da tela, ocultar a aba, abrir ampliação ou preferir movimento reduzido. Ampliação com modos de ajuste à tela e detalhes, sem carregamento antecipado da imagem oculta.
 
 ## Limites
 
