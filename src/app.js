@@ -1,10 +1,44 @@
 const slides=[
- {title:'Negação de proposições',src:'assets/pagina-mapa-1.webp'},
- {title:'Tabela-verdade da condicional',src:'assets/pagina-mapa-2.webp'},
- {title:'Conectivos lógicos',src:'assets/pagina-mapa-3.webp'},
- {title:'Conjuntos e diagramas',src:'assets/pagina-mapa-4.webp'},
- {title:'Equivalências da condicional',src:'assets/pagina-mapa-5.webp'},
- {title:'Leis de De Morgan',src:'assets/pagina-mapa-6.webp'}
+ {
+  "title": "Proposições lógicas",
+  "src": "assets/amostra-01-proposicoes-logicas.webp"
+ },
+ {
+  "title": "Conectivos lógicos",
+  "src": "assets/amostra-02-conectivos-logicos.webp"
+ },
+ {
+  "title": "Tabela-verdade da condicional",
+  "src": "assets/amostra-03-tabela-verdade-condicional.webp"
+ },
+ {
+  "title": "Negação da condicional",
+  "src": "assets/amostra-04-negacao-da-condicional.webp"
+ },
+ {
+  "title": "Equivalência lógica",
+  "src": "assets/amostra-05-equivalencia-da-condicional.webp"
+ },
+ {
+  "title": "Leis de De Morgan",
+  "src": "assets/amostra-06-leis-de-de-morgan.webp"
+ },
+ {
+  "title": "Quantificadores",
+  "src": "assets/amostra-07-negacao-de-quantificadores.webp"
+ },
+ {
+  "title": "Argumentação lógica",
+  "src": "assets/amostra-08-argumentos-validos.webp"
+ },
+ {
+  "title": "Conjuntos e diagramas",
+  "src": "assets/amostra-09-conjuntos-e-diagramas.webp"
+ },
+ {
+  "title": "Princípio multiplicativo",
+  "src": "assets/amostra-10-principio-multiplicativo.webp"
+ }
 ];
 const image=document.querySelector('#mapActiveImage');
 const frame=document.querySelector('#mapViewportFrame');

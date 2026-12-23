@@ -1,6 +1,6 @@
 # Raciocínio Lógico Visual
 
-Landing page do Kit RLM Prático, adaptada à estrutura do index fornecido: hero, demonstração de páginas, lista da oferta, carrossel de amostras, método de estudo e garantia. As seis seções mantêm a ordem e a alternância de fundos do modelo. Layout responsivo em Montserrat, sem dependências de servidor.
+Landing page do Kit RLM Prático, adaptada à estrutura do index fornecido: hero, carrossel com dez amostras, demonstração de páginas, método de estudo, lista da oferta e garantia. As seis seções foram reordenadas conforme solicitado: prévia após a hero e método imediatamente antes da oferta. Layout responsivo em Montserrat, sem dependências de servidor.
 
 ## Executar e gerar
 
@@ -38,18 +38,20 @@ Não são necessárias variáveis de ambiente para a página. A Vercel publica a
 | `scripts/build.mjs` | Build com minificação, CSS inline e nomes com hash |
 | `scripts/verify.mjs` | Verificação de integridade, links, pixel e configuração |
 | `scripts/optimize-fonts.py` | Regeneração opcional dos subconjuntos WOFF2 |
-| `make_ebook_samples.py` | Geração opcional das seis páginas de amostra |
+| `make_ebook_samples.py` | Gerador legado das seis amostras iniciais |
 | `make_assets.py` | Gerador dos primeiros mapas vetoriais, mantido como fonte |
 
 Edite `src/` ou `public/` e execute o build novamente. Os nomes dos arquivos publicados recebem um hash de conteúdo para permitir cache longo sem manter versões antigas após uma alteração.
 
-Os geradores Python são opcionais e não participam da hospedagem. Para usá-los, instale `requirements.txt`. O PDF incluído é uma amostra de seis páginas; não é o entregável comercial completo de 100 mapas e questões guiadas. A oferta reúne fichas de consulta, método Identificado → Aplicado, treino, gabarito e tracker; os arquivos finais desses blocos não são gerados pela landing page. A entrega ao comprador deve ser configurada na plataforma de vendas.
+Os geradores Python são opcionais e não participam da hospedagem. Para usá-los, instale `requirements.txt`. O PDF incluído é uma amostra de dez páginas; não é o entregável comercial completo de 100 mapas e questões guiadas. A oferta reúne fichas de consulta, método Identificado → Aplicado, treino, gabarito e tracker; os arquivos finais desses blocos não são gerados pela landing page. A entrega ao comprador deve ser configurada na plataforma de vendas.
 
 ## Integrações
 
 - Checkout: `https://pay.wiapy.com/6b006e8e1d7e7de75cf781b1`.
 - Meta Pixel: `1460916306180181`, somente **PageView**.
 - O pixel é iniciado uma vez por carregamento, com configuração automática e eventos de histórico desativados. Não há eventos de clique, Lead, InitiateCheckout ou Purchase implementados.
+- Preço anunciado: R$ 27,00, pagamento único.
+- As dez novas amostras são imagens WebP sem perdas, com pixels idênticos aos PNG aprovados. O PDF de amostras também reúne essas dez páginas.
 - Entrega informada: e-mail após confirmação do pagamento, com garantia de sete dias.
 - Não há notificações simuladas de compradores, contagem regressiva ou desconto de referência fictício.
 

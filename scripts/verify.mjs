@@ -19,8 +19,11 @@ assert(!/<link[^>]+rel="stylesheet"/.test(html),'Render-blocking stylesheet rema
 assert(!/<script[^>]+src=[^>]+(?<!defer)>/.test(html),'Parser-blocking external script remains');
 assert(html.includes('https://pay.wiapy.com/6b006e8e1d7e7de75cf781b1'));
 assert(html.includes('100 questões guiadas'));
+assert(html.includes('R$ 27,00'));
+assert(!html.includes('27,90'));
+assert.equal((html.match(/class="map-dot(?: active)?"/g)||[]).length,10);
 assert(html.includes('100 mapas visuais com questões guiadas'));
-assert.deepEqual([...html.matchAll(/<section id="([^"]+)"/g)].map(m=>m[1]),['sec-01','sec-vsl','sec-16','sec-02','sec-14','sec-15']);
+assert.deepEqual([...html.matchAll(/<section id="([^"]+)"/g)].map(m=>m[1]),['sec-01','sec-02','sec-vsl','sec-14','sec-16','sec-15']);
 assert(!/SEU-LINK|\[PREÇO\]|amostra1\.svg|author\.svg|30 [Dd]ias|OFERTA ENCERRA|Acesso Vitalício/.test(html));
 assert.equal((html.match(/id="meta-pageview"/g)||[]).length,1);
 const pixel=html.match(/<script id="meta-pageview">([\s\S]*?)<\/script>/)[1];
